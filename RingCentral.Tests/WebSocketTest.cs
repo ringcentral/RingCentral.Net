@@ -23,16 +23,16 @@ public class WebSocketTest
         await rc.InstallExtension(webSocketExtension);
         var eventFilters = new[] { "/restapi/v1.0/account/~/extension/~/message-store" };
         var messageIds = Channel.CreateUnbounded<long?>();
-        await webSocketExtension.Subscribe(eventFilters, message =>
-        {
-            var notification = JsonConvert.DeserializeObject<MessageEvent>(message);
-            foreach (var change in notification?.body?.changes ?? Array.Empty<MessageChanges>())
-            foreach (var messageId in change.newMessageIds ?? Array.Empty<long?>())
-                messageIds.Writer.TryWrite(messageId);
-        }).WaitAsync(timeout, testCancellation);
-
         try
         {
+            await webSocketExtension.Subscribe(eventFilters, message =>
+            {
+                var notification = JsonConvert.DeserializeObject<MessageEvent>(message);
+                foreach (var change in notification?.body?.changes ?? Array.Empty<MessageChanges>())
+                foreach (var messageId in change.newMessageIds ?? Array.Empty<long?>())
+                    messageIds.Writer.TryWrite(messageId);
+            }).WaitAsync(timeout, testCancellation);
+
             await SendPagerAndWaitForNotification();
 
             var recovered = new TaskCompletionSource<RecoveryState>(TaskCreationOptions.RunContinuationsAsynchronously);

@@ -259,19 +259,27 @@ dotnet tool install -g dotnet-reportgenerator-globaltool
 
 ### Collect code coverage data
 
-```sh
-dotnet test RingCentral.Net.sln --collect:"XPlat Code Coverage" --settings RingCentral.Tests/coverlet.runsettings.xml
-```
+Run these commands from the repository root. The temporary results directory keeps each
+run's coverage separate.
 
-Coverlet writes `coverage.cobertura.xml` under `RingCentral.Tests/TestResults/`.
+```sh
+coverage_results=$(mktemp -d "${TMPDIR:-/tmp}/ringcentral-coverage.XXXXXX")
+dotnet test RingCentral.Net.sln --collect:"XPlat Code Coverage" --results-directory "$coverage_results"
+```
 
 ### Generate report
 
+Run this in the same shell to generate an HTML summary with the CI settings.
+
 ```sh
-reportgenerator "-reports:RingCentral.Tests/TestResults/*/coverage.cobertura.xml" "-targetdir:RingCentral.Tests/CoverageReport" "-reporttypes:Html"
+reportgenerator "-reports:$coverage_results/*/coverage.cobertura.xml" \
+  "-targetdir:$coverage_results/coverage-report" \
+  "-filters:-:RingCentral.Net/Definitions/*" \
+  "-filters:-:RingCentral.Net/Paths/*" \
+  -reporttypes:HtmlSummary
 ```
 
-Open `RingCentral.Tests/CoverageReport/index.html` in a browser.
+Open `$coverage_results/coverage-report/summary.html` in a browser.
 
 ## Format code
 
