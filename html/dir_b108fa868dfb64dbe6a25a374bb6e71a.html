@@ -92,7 +92,7 @@ $(function(){initNavTree('dir_b108fa868dfb64dbe6a25a374bb6e71a.html','',''); });
 </div><!--header-->
 <div class="contents">
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md519"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md521"></a>
 Authorize URI extension</h1>
 <p>This extension provides utility methods to build URI for OAuth authorization purpose.</p>
 <div class="fragment"><div class="line">var rc = <span class="keyword">new</span> RestClient(...);</div>
@@ -104,12 +104,12 @@ Authorize URI extension</h1>
 <div class="line">    redirect_uri = <span class="stringliteral">&quot;http://localhost:3000/callback&quot;</span>,</div>
 <div class="line">    state = <span class="stringliteral">&quot;myState&quot;</span></div>
 <div class="line">});</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md520"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md522"></a>
 PKCE</h1>
 <p>Please refer to the <a href="https://github.com/ringcentral/ringcentral-extensible/tree/master/packages/extensions/authorize-uri#pkce">TypeScript SDK documentation</a> for more information. These two SDKs are very similar.</p>
 <p>In short, when you invoke the <span class="tt">BuildUri</span> method, if you can pass in a <span class="tt">code_challenge_method</span> property with value <span class="tt">"S256"</span>, the method will auto generate <span class="tt">codeVerifer</span> and <span class="tt">code_challenge</span> for you. codeVerifier is accessible via <span class="tt">authorizeUriExtension.codeVerifier</span> after the method is called. <span class="tt">code_challenge</span> is included in the URI.</p>
 <p>Please note that, if you are using PKCE, you should not specify <span class="tt">clientSecret</span>, leave it as <span class="tt">null</span>. It will not break your app if you specify a <span class="tt">clientSecret</span>, but it defeats the purpose of PKCE.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md521"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md523"></a>
 More documentation</h1>
 <p>This extension is inspired by <a href="https://github.com/ringcentral/ringcentral-extensible/tree/master/packages/extensions/authorize-uri">its TypeScript counterpart</a> , check its documentation for more information. </p>
 </div><!-- contents -->

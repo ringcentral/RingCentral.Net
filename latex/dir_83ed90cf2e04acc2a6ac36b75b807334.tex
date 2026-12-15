@@ -3,7 +3,7 @@
 
 
 \doxysubsection{Detailed Description}
-\hypertarget{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md528}{}\doxysubsection{\texorpdfstring{Retry Extension}{Retry Extension}}\label{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md528}
+\hypertarget{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md530}{}\doxysubsection{\texorpdfstring{Retry Extension}{Retry Extension}}\label{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md530}
 This extension allows you to retry a REST request if there is {\ttfamily Rest\+Exception}.
 
 Each new SDK request starts with its own retry count, including authorization requests. Reusing a {\ttfamily Rest\+Request\+Config} or making concurrent requests does not share retry allowances. Retries and request clones for the same request share the count, including when both {\ttfamily Retry\+Extension} and {\ttfamily Rate\+Limit\+Extension} are installed.
@@ -24,5 +24,5 @@ The public {\ttfamily Rest\+Request\+Config.\+retries\+Attempted} field has been
 \DoxyCodeLine{await\ rc.InstallExtension(retryExtension);}
 
 \end{DoxyCode}
-\hypertarget{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md529}{}\doxysubsection{\texorpdfstring{More documentation}{More documentation}}\label{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md529}
+\hypertarget{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md531}{}\doxysubsection{\texorpdfstring{More documentation}{More documentation}}\label{dir_83ed90cf2e04acc2a6ac36b75b807334_autotoc_md531}
 This extension is inspired by \href{https://github.com/ringcentral/ringcentral-extensible/tree/master/packages/extensions/retry}{\texttt{its Type\+Script counterpart}} , check its documentation for more information. 

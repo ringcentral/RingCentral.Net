@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['validatemultipleswitches_0',['validateMultipleSwitches',['../md_RingCentral_8Net_2samples.html#autotoc_md96',1,'']]],
+  ['validatemultipleswitches_0',['validateMultipleSwitches',['../md_RingCentral_8Net_2samples.html#autotoc_md98',1,'']]],
   ['validatemultipleswitchesrequest_1',['ValidateMultipleSwitchesRequest',['../classRingCentral_1_1ValidateMultipleSwitchesRequest.html',1,'RingCentral']]],
   ['validatemultipleswitchesresponse_2',['ValidateMultipleSwitchesResponse',['../classRingCentral_1_1ValidateMultipleSwitchesResponse.html',1,'RingCentral']]],
-  ['validatemultiplewirelesspoints_3',['validateMultipleWirelessPoints',['../md_RingCentral_8Net_2samples.html#autotoc_md107',1,'']]],
+  ['validatemultiplewirelesspoints_3',['validateMultipleWirelessPoints',['../md_RingCentral_8Net_2samples.html#autotoc_md109',1,'']]],
   ['validatemultiplewirelesspointsrequest_4',['ValidateMultipleWirelessPointsRequest',['../classRingCentral_1_1ValidateMultipleWirelessPointsRequest.html',1,'RingCentral']]],
   ['validatemultiplewirelesspointsresponse_5',['ValidateMultipleWirelessPointsResponse',['../classRingCentral_1_1ValidateMultipleWirelessPointsResponse.html',1,'RingCentral']]],
   ['validateonly_6',['validateOnly',['../classRingCentral_1_1DeleteCustomRoleParameters.html#a202b147b7b53029329837a1f9b6f687e',1,'RingCentral.DeleteCustomRoleParameters.validateOnly'],['../classRingCentral_1_1DeleteEmergencyLocationParameters.html#aab8f5e90fab2d6bcaa3ad3f04a7a063d',1,'RingCentral.DeleteEmergencyLocationParameters.validateOnly'],['../classRingCentral_1_1DeleteExtensionEmergencyLocationParameters.html#a6bca821f28610e0a040448cdd417bce2',1,'RingCentral.DeleteExtensionEmergencyLocationParameters.validateOnly']]],

@@ -35,4 +35,8 @@ In order to keep your Web\+Socket appliation 24 \texorpdfstring{$\ast$}{*} 7 run
 
 Please refer to this demo code\+: \href{https://github.com/tylerlong/RingCentral.WebSocket.Demo/blob/main/RingCentral.WebSocket.Demo/Program.cs}{\texttt{https\+://github.\+com/tylerlong/\+Ring\+Central.\+Web\+Socket.\+Demo/blob/main/\+Ring\+Central.\+Web\+Socket.\+Demo/\+Program.\+cs}}
 
-Please read the {\bfseries{comments}} in the code carefully. 
+Please read the {\bfseries{comments}} in the code carefully.\hypertarget{dir_2911b8baa319529cf998d62d7f517bda_autotoc_md3}{}\doxysubsection{\texorpdfstring{Release notes}{Release notes}}\label{dir_2911b8baa319529cf998d62d7f517bda_autotoc_md3}
+\hypertarget{dir_2911b8baa319529cf998d62d7f517bda_autotoc_md4}{}\doxysubsubsection{\texorpdfstring{Next release}{Next release}}\label{dir_2911b8baa319529cf998d62d7f517bda_autotoc_md4}
+This extension uses Websocket.\+Client 5.\+5.\+1 and continues to ship a .NET Standard 2.\+0 asset. Rebuild applications that use the public {\ttfamily Web\+Socket\+Extension.\+ws} field against the new dependency. If your application configures logging through Websocket.\+Client, v5 uses {\ttfamily Microsoft.\+Extensions.\+Logging}. \href{https://github.com/Marfusios/websocket-client/releases/tag/v5.0}{\texttt{Websocket.\+Client v5 migration notes}}
+
+On .NET Framework, check the application\textquotesingle{}s binding redirects after restore. For example, an application that restores {\ttfamily System.\+Memory} 4.\+6.\+3 and still requests assembly version 4.\+0.\+2.\+0 can redirect that request to the installed assembly version 4.\+0.\+5.\+0 in its application configuration. \href{https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/how-to-enable-and-disable-automatic-binding-redirection}{\texttt{.NET Framework binding redirects}} 
