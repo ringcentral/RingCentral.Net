@@ -272,7 +272,7 @@ dotnet test RingCentral.Net.sln --collect:"XPlat Code Coverage" --results-direct
 Run this in the same shell to generate an HTML summary with the CI settings.
 
 ```sh
-reportgenerator "-reports:$coverage_results/*/coverage.cobertura.xml" \
+"$HOME/.dotnet/tools/reportgenerator" "-reports:$coverage_results/*/coverage.cobertura.xml" \
   "-targetdir:$coverage_results/coverage-report" \
   "-filters:-:RingCentral.Net/Definitions/*" \
   "-filters:-:RingCentral.Net/Paths/*" \
