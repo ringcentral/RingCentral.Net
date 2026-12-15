@@ -1,7 +1,7 @@
 # RingCentral.Net
 
-[![Build Status](https://github.com/ringcentral/RingCentral.Net/workflows/.NET/badge.svg?branch=master)](https://github.com/ringcentral/RingCentral.Net/actions)
-[![Code Document](https://img.shields.io/badge/csharpdoc-reference-blue?branch=master&service=github)](https://ringcentral.github.io/RingCentral.Net/html/annotated.html)
+[![Build Status](https://github.com/ringcentral/RingCentral.Net/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ringcentral/RingCentral.Net/actions/workflows/ci.yml)
+[![Code Document](https://img.shields.io/badge/csharpdoc-reference-blue?branch=main&service=github)](https://ringcentral.github.io/RingCentral.Net/html/annotated.html)
 
 ## Getting help and support
 
