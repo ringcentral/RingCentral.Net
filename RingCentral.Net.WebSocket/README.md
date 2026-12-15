@@ -39,3 +39,19 @@ Please refer to this demo code:
 https://github.com/tylerlong/RingCentral.WebSocket.Demo/blob/main/RingCentral.WebSocket.Demo/Program.cs
 
 Please read the **comments** in the code carefully.
+
+## Release notes
+
+### Next release
+
+This extension uses Websocket.Client 5.5.1 and continues to ship a .NET Standard 2.0
+asset. Rebuild applications that use the public `WebSocketExtension.ws` field
+against the new dependency. If your application configures logging through
+Websocket.Client, v5 uses `Microsoft.Extensions.Logging`.
+[Websocket.Client v5 migration notes](https://github.com/Marfusios/websocket-client/releases/tag/v5.0)
+
+On .NET Framework, check the application's binding redirects after restore.
+For example, an application that restores `System.Memory` 4.6.3 and still
+requests assembly version 4.0.2.0 can redirect that request to the installed
+assembly version 4.0.5.0 in its application configuration.
+[.NET Framework binding redirects](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/how-to-enable-and-disable-automatic-binding-redirection)
