@@ -2,8 +2,10 @@
 
 ## Setup
 
-If you want to run the test cases in this project (you don't need to run them unless you want to contribute to this
-project), make sure you have the following environment variables defined:
+Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), version 11.0.101 or
+a later stable .NET 11 SDK. The test project targets `net11.0`.
+
+Set the following environment variables with your RingCentral test credentials:
 
 ```
 export RINGCENTRAL_SERVER_URL=https://platform.ringcentral.com
@@ -12,4 +14,10 @@ export RINGCENTRAL_CLIENT_SECRET=
 export RINGCENTRAL_JWT_TOKEN=
 export RINGCENTRAL_SENDER=
 export RINGCENTRAL_RECEIVER=
+```
+
+From the repository root, run:
+
+```sh
+dotnet test RingCentral.Net.sln
 ```

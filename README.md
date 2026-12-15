@@ -198,8 +198,16 @@ Update `PackageVersion` and release notes for each changed package. When releasi
 update its user-agent version in `RingCentral.Net/RestClient.cs`. Check generated package
 dependencies, especially when releasing core and extensions together.
 
-Use .NET 10 to build, run the full tests, and pack the solution in Release configuration. Inspect
-the packages and verify installation in an isolated consumer project before publishing.
+Use the .NET 11 SDK to build, run the full test suite, and pack the solution in Release configuration.
+Set up the [test credentials](RingCentral.Tests/README.md#setup) before running the suite.
+
+```sh
+dotnet build RingCentral.Net.sln --configuration Release
+dotnet test RingCentral.Net.sln --configuration Release --no-build
+dotnet pack RingCentral.Net.sln --configuration Release --no-build --output ./output
+```
+
+Inspect the packages and verify installation in an isolated consumer project before publishing.
 
 Commit the reviewed changes and push an annotated version tag (for example, `6.6.5`). The
 `Release` GitHub Actions workflow runs the full tests, then builds and publishes NuGet packages
@@ -215,6 +223,10 @@ the same release manually.
 
 ## Development Notes
 
+Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0), version 11.0.101 or
+a later stable .NET 11 SDK. The test project targets .NET 11, and the published libraries target
+.NET Standard 2.0.
+
 I tried to migrate from Newtonsoft.Json to System.Text.Json, but it's not easy.
 Especially System.Text.Json doesn't automatically convert string to number. It
 doesn't even automatically convert double to int64. Considering the complexity
@@ -223,6 +235,8 @@ Ref:
 https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/migrate-from-newtonsoft
 
 ## Run tests
+
+Set up the [test credentials](RingCentral.Tests/README.md#setup) and run the suite from the repository root.
 
 ```
 dotnet test RingCentral.Net.sln
