@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class ForwardingNumberTest
 {
     [Fact]
-    public async void GetForwardingNumberList()
+    public async Task GetForwardingNumberList()
     {
         var rc = await ReusableRestClient.GetInstance();
         var extension = rc.Restapi().Account().Extension();
@@ -17,7 +18,7 @@ public class ForwardingNumberTest
 
         // a complicated way, not recommended
         var response = await rc.Get(extension.ForwardingNumber().Path(false));
-        var body = await response.Content.ReadAsStringAsync();
+        var body = await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         Assert.NotNull(response);
         Assert.NotEmpty(body);
     }

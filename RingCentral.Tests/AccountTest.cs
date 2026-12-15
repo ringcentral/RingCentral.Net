@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class AccountTest
 {
     [Fact]
-    public async void GetAccount()
+    public async Task GetAccount()
     {
         var rc = await ReusableRestClient.GetInstance();
         var account = await rc.Restapi().Account().Get();

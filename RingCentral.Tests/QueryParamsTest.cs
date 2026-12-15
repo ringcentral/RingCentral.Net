@@ -1,4 +1,5 @@
 using System.Net.Http;
+using System.Threading.Tasks;
 using RingCentral.Net.Events;
 using Xunit;
 
@@ -8,7 +9,7 @@ namespace RingCentral.Tests;
 public class QueryParamsTest
 {
     [Fact]
-    public async void ArrayParams()
+    public async Task ArrayParams()
     {
         var rc = await ReusableRestClient.GetInstance();
         var eventsExtension = new EventsExtension();

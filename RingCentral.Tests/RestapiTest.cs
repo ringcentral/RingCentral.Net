@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class RestapiTest
 {
     [Fact]
-    public async void Get()
+    public async Task Get()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -15,7 +16,7 @@ public class RestapiTest
     }
 
     [Fact]
-    public async void List()
+    public async Task List()
     {
         var rc = await ReusableRestClient.GetInstance();
 

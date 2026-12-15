@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class TtlTest
 {
     [Fact]
-    public async void TestAuth()
+    public async Task TestAuth()
     {
         using (var rc = new RestClient(
                    Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),
@@ -28,7 +29,7 @@ public class TtlTest
     }
 
     [Fact]
-    public async void TestRefresh()
+    public async Task TestRefresh()
     {
         using (var rc = new RestClient(
                    Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),

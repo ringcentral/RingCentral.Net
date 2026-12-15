@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using RingCentral.Net.RateLimit;
 using Xunit;
 
@@ -7,7 +8,7 @@ namespace RingCentral.Tests.Extensions;
 public class RateLimitTest
 {
     [Fact]
-    public async void EnableRateLimit()
+    public async Task EnableRateLimit()
     {
         var rc = await ReusableRestClient.GetInstance();
         var rateLimitExtension = new RateLimitExtension();

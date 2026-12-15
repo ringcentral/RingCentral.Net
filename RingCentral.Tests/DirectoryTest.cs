@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class DirectoryTest
 {
     [Fact]
-    public async void FetchDirectory()
+    public async Task FetchDirectory()
     {
         var rc = await ReusableRestClient.GetInstance();
         var directoryResource = await rc.Restapi().Account().Directory().Entries().List();

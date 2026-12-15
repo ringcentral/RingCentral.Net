@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class ServiceInfoTest
 {
     [Fact]
-    public async void ServiceInfo()
+    public async Task ServiceInfo()
     {
         var rc = await ReusableRestClient.GetInstance();
 

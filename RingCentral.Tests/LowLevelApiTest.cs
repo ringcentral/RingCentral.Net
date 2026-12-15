@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Xunit;
 
@@ -9,7 +10,7 @@ namespace RingCentral.Tests;
 public class LowLevelApiTest
 {
     [Fact]
-    public async void DifferentResponseTypes()
+    public async Task DifferentResponseTypes()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -31,7 +32,7 @@ public class LowLevelApiTest
     }
 
     [Fact]
-    public async void GetExtensionInfo()
+    public async Task GetExtensionInfo()
     {
         var rc = await ReusableRestClient.GetInstance();
         // normal way to get extension info
@@ -42,7 +43,7 @@ public class LowLevelApiTest
         var httpResponseMessage = await rc.Get(rc.Restapi().Account().Extension().Path());
         var headers = httpResponseMessage.Headers;
         Assert.NotNull(headers);
-        var responseBodyStr = await httpResponseMessage.Content.ReadAsStringAsync();
+        var responseBodyStr = await httpResponseMessage.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         Assert.NotNull(responseBodyStr);
         extInfo = JsonConvert.DeserializeObject<GetExtensionInfoResponse>(responseBodyStr);
         Assert.NotNull(extInfo.id);

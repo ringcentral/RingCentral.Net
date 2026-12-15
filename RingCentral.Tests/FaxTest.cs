@@ -6,6 +6,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Xunit;
 
@@ -15,7 +16,7 @@ namespace RingCentral.Tests;
 public class FaxTest
 {
     [Fact]
-    public async void SendFax()
+    public async Task SendFax()
     {
         var rc = await ReusableRestClient.GetInstance();
         var sendFaxMessageRequest = new CreateFaxMessageRequest
@@ -52,7 +53,7 @@ public class FaxTest
     }
 
     [Fact]
-    public async void SendFaxComplicated()
+    public async Task SendFaxComplicated()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -107,14 +108,14 @@ public class FaxTest
         var responseMessage =
             await rc.Post("/restapi/v1.0/account/~/extension/~/fax", multipartFormDataContent);
         Assert.Equal(HttpStatusCode.OK, responseMessage.StatusCode);
-        var responseString = await responseMessage.Content.ReadAsStringAsync();
+        var responseString = await responseMessage.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         Assert.Contains("Fax", responseString);
         Assert.Contains("Outbound", responseString);
         Assert.Contains("faxResolution", responseString);
     }
 
     [Fact]
-    public async void SendFaxMoreComplicated()
+    public async Task SendFaxMoreComplicated()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -167,7 +168,7 @@ public class FaxTest
         var responseMessage =
             await rc.Post("/restapi/v1.0/account/~/extension/~/fax", multipartFormDataContent);
         Assert.Equal(HttpStatusCode.OK, responseMessage.StatusCode);
-        var responseString = await responseMessage.Content.ReadAsStringAsync();
+        var responseString = await responseMessage.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         Assert.Contains("Fax", responseString);
         Assert.Contains("Outbound", responseString);
         Assert.Contains("faxResolution", responseString);

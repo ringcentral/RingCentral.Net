@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class MeetingRecordingTest
 {
     [Fact]
-    public async void ListMeetingRecordings()
+    public async Task ListMeetingRecordings()
     {
         var rc = await ReusableRestClient.GetInstance();
 

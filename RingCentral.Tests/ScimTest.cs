@@ -12,7 +12,7 @@ public class ScimTest
 
     // Get Service Provider Config:  HTTP GET /scim/v2/ServiceProviderConfig
     [Fact]
-    public async void GetServiceProviderConfig()
+    public async Task GetServiceProviderConfig()
     {
         var rc = await ReusableRestClient.GetInstance();
         // to get the whole response as a string
@@ -27,7 +27,7 @@ public class ScimTest
 
     // Check Health:  HTTP GET /scim/v2/health
     [Fact]
-    public async void CheckHealth()
+    public async Task CheckHealth()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -42,7 +42,7 @@ public class ScimTest
 
     // List all the SCIM users: HTTP GET /scim/v2/Users
     [Fact]
-    public async void GetUsers()
+    public async Task GetUsers()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -56,7 +56,7 @@ public class ScimTest
     // Create a SCIM user: HTTP POST /scim/v2/Users
     // [Fact(Skip = "License limit has been reached")]
     [Fact]
-    public async void CreateUser()
+    public async Task CreateUser()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -70,7 +70,7 @@ public class ScimTest
         if (userSearchResponse.Resources.Length == 1)
             await rc.Scim().Users(userSearchResponse.Resources[0].id).Delete();
 
-        await Task.Delay(10000); // add some delay, to workaround parallel github CI issues
+        await Task.Delay(10000, TestContext.Current.CancellationToken); // add some delay, to workaround parallel github CI issues
 
         // create the user
         var user = new ScimUser
@@ -102,7 +102,7 @@ public class ScimTest
 
     // Search SCIM user: HTTP POST /scim/v2/Users/.search
     [Fact]
-    public async void SearchUser()
+    public async Task SearchUser()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -119,7 +119,7 @@ public class ScimTest
 
     // Get SCIM user by ID: HTTP GET /scim/v2/Users/{id}
     [Fact]
-    public async void GetUserById()
+    public async Task GetUserById()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -140,7 +140,7 @@ public class ScimTest
 
     // Update a SCIM user: HTTP PUT /scim/v2/Users/{id}
     [Fact]
-    public async void UpdateUser()
+    public async Task UpdateUser()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -171,7 +171,7 @@ public class ScimTest
     // Patch a SCIM user: HTTP PATCH /scim/v2/Users/{id}
     // Patch is for update data fields by path
     [Fact]
-    public async void PatchUser()
+    public async Task PatchUser()
     {
         var rc = await ReusableRestClient.GetInstance();
 

@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Xunit;
 
@@ -8,7 +9,7 @@ namespace RingCentral.Tests;
 public class AuthorizationTest
 {
     [Fact]
-    public async void AuthorizeTest()
+    public async Task AuthorizeTest()
     {
         var rc = new RestClient(
             Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),
@@ -49,7 +50,7 @@ public class AuthorizationTest
     }
 
     [Fact]
-    public async void TestRefreshWithTokenAsParameter()
+    public async Task TestRefreshWithTokenAsParameter()
     {
         var rc = new RestClient(
             Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),
@@ -82,7 +83,7 @@ public class AuthorizationTest
     }
 
     [Fact]
-    public async void LoadTokenTest()
+    public async Task LoadTokenTest()
     {
         var rc = new RestClient(
             Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),

@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class PhoneParseTest
 {
     [Fact]
-    public async void ParseNumber()
+    public async Task ParseNumber()
     {
         var rc = await ReusableRestClient.GetInstance();
 

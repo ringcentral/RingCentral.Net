@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class GlipAttachmentTest
 {
     [Fact]
-    public async void PostAttachment()
+    public async Task PostAttachment()
     {
         var rc = await ReusableRestClient.GetInstance();
         var groupId = (await rc.TeamMessaging().V1().Chats().List()).records[0].id;

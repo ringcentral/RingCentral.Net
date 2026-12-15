@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class GlipChatTest
 {
     [Fact]
-    public async void GetEveryOneTeam()
+    public async Task GetEveryOneTeam()
     {
         var rc = await ReusableRestClient.GetInstance();
         var result = await rc.TeamMessaging().V1().Chats()

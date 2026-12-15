@@ -117,9 +117,9 @@ public class RetryAccountingTest
 
         var first = rc.Get("/first", restRequestConfig: config);
         var second = rc.Get("/second", restRequestConfig: config);
-        Assert.Equal(HttpStatusCode.OK, (await first.WaitAsync(TimeSpan.FromSeconds(5))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await first.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)).StatusCode);
         firstCompleted.SetResult(true);
-        Assert.Equal(HttpStatusCode.OK, (await second.WaitAsync(TimeSpan.FromSeconds(5))).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await second.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken)).StatusCode);
         Assert.Equal(2, attempts["/first"]);
         Assert.Equal(2, attempts["/second"]);
     }

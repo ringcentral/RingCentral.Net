@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class MessageArchiveTest
 {
     [Fact]
-    public async void DownloadMessageReportArchive()
+    public async Task DownloadMessageReportArchive()
     {
         var rc = await ReusableRestClient.GetInstance();
 

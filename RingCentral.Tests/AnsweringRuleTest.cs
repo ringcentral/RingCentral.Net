@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class AnsweringRuleTest
 {
     [Fact]
-    public async void UpdateAnsweringRule()
+    public async Task UpdateAnsweringRule()
     {
         var rc = await ReusableRestClient.GetInstance();
 

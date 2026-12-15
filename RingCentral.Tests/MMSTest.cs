@@ -1,8 +1,8 @@
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using RingCentral.Net.Debug;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace RingCentral.Tests;
 
@@ -17,7 +17,7 @@ public class MmsTest
     }
 
     [Fact]
-    public async void SendMms()
+    public async Task SendMms()
     {
         var rc = await ReusableRestClient.GetInstance();
 

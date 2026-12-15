@@ -1,5 +1,6 @@
 using System;
 using System.Net;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -8,7 +9,7 @@ namespace RingCentral.Tests;
 public class ExceptionTest
 {
     [Fact]
-    public async void WrongPassword()
+    public async Task WrongPassword()
     {
         var rc = new RestClient(
             Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),

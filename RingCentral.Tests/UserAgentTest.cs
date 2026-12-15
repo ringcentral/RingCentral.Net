@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using RingCentral.Net.Events;
 using Xunit;
 
@@ -8,7 +9,7 @@ namespace RingCentral.Tests;
 public class UserAgentTest
 {
     [Fact]
-    public async void AfterCall()
+    public async Task AfterCall()
     {
         var rc = await ReusableRestClient.GetInstance();
 

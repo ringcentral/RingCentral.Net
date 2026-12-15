@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -8,7 +9,7 @@ namespace RingCentral.Tests;
 public class BatchGetTest
 {
     [Fact]
-    public async void GetMessages()
+    public async Task GetMessages()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -45,7 +46,7 @@ public class BatchGetTest
     }
 
     [Fact]
-    public async void GetCallLogs()
+    public async Task GetCallLogs()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -66,7 +67,7 @@ public class BatchGetTest
     }
 
     [Fact]
-    public async void GetCallLogs2()
+    public async Task GetCallLogs2()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -83,7 +84,7 @@ public class BatchGetTest
     }
 
     [Fact]
-    public async void OnlyOneId()
+    public async Task OnlyOneId()
     {
         var rc = await ReusableRestClient.GetInstance();
 

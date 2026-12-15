@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -9,7 +10,7 @@ namespace RingCentral.Tests;
 public class FormUrlEncodedTest
 {
     [Fact]
-    public async void GetAndRevokeToken()
+    public async Task GetAndRevokeToken()
     {
         using (var rc = new RestClient(
                    Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),

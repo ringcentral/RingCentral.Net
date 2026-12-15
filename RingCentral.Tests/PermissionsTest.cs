@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class PermissionsTest
 {
     [Fact]
-    public async void GetPermissions()
+    public async Task GetPermissions()
     {
         var rc = await ReusableRestClient.GetInstance();
 

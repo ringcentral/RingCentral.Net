@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Xunit;
 
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class ContactTest
 {
     [Fact]
-    public async void ContactActions()
+    public async Task ContactActions()
     {
         var rc = await ReusableRestClient.GetInstance();
         const string phoneNumber = "+15889546648";

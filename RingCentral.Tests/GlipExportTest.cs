@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class GlipExportTest
 {
     [Fact]
-    public async void ExportGlipData()
+    public async Task ExportGlipData()
     {
         var rc = await ReusableRestClient.GetInstance();
         // // can only be done once per day

@@ -31,7 +31,7 @@ public class SubscriptionTest
     }
 
     [Fact]
-    public async void TestSetupSubscription()
+    public async Task TestSetupSubscription()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -63,13 +63,19 @@ public class SubscriptionTest
         Assert.NotNull(subscription.SubscriptionInfo);
         Assert.Equal(eventFilters.Length, subscriptionInfo.eventFilters.Length);
         await SendPager(rc);
-        await Task.Delay(30000);
-        Assert.True(messages.Count >= 1);
-        Assert.True(messageStoreMessageCount >= 1);
-        Assert.Contains(messages, message => message.Contains("message-store"));
-        await webSocketExtension.Revoke();
-        Assert.Null(subscription.SubscriptionInfo);
+        try
+        {
+            await Task.Delay(30000, TestContext.Current.CancellationToken);
+            Assert.True(messages.Count >= 1);
+            Assert.True(messageStoreMessageCount >= 1);
+            Assert.Contains(messages, message => message.Contains("message-store"));
+        }
+        finally
+        {
+            webSocketExtension.enabled = false;
+            await webSocketExtension.Revoke();
+        }
 
-        webSocketExtension.enabled = false;
+        Assert.Null(subscription.SubscriptionInfo);
     }
 }

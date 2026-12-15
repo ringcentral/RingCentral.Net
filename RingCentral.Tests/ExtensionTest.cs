@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Xunit;
 
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class ExtensionTest
 {
     [Fact]
-    public async void TestGet()
+    public async Task TestGet()
     {
         var rc = await ReusableRestClient.GetInstance();
         var extension = await rc.Restapi().Account().Extension().Get();

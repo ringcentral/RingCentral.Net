@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class TokenRevokeTest
 {
     [Fact]
-    public async void RevokeToken()
+    public async Task RevokeToken()
     {
         var rc = new RestClient(
             Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),

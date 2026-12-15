@@ -1,5 +1,6 @@
 using System;
 using System.Net;
+using System.Threading.Tasks;
 using RingCentral.Net.AuthorizeUri;
 using Xunit;
 
@@ -9,7 +10,7 @@ namespace RingCentral.Tests.Extensions;
 public class AuthorizeUriTest
 {
     [Fact]
-    public async void AuthorizeUri()
+    public async Task AuthorizeUri()
     {
         var rc = new RestClient(
             Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),

@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class CallLogTest
 {
     [Fact]
-    public async void GetCallLogs()
+    public async Task GetCallLogs()
     {
         var rc = await ReusableRestClient.GetInstance();
 
@@ -20,7 +21,7 @@ public class CallLogTest
     }
 
     [Fact]
-    public async void FilterByPhoneNumber()
+    public async Task FilterByPhoneNumber()
     {
         var rc = await ReusableRestClient.GetInstance();
 

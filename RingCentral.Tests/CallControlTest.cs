@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using RingCentral.Net.WebSocket;
 using Xunit;
@@ -9,7 +10,7 @@ namespace RingCentral.Tests;
 public class CallControlTest
 {
     [Fact]
-    public async void ForwardCall()
+    public async Task ForwardCall()
     {
         var rc = await ReusableRestClient.GetInstance();
         var webSocketExtension = new WebSocketExtension();

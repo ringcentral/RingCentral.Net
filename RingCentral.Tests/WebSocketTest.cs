@@ -8,7 +8,7 @@ namespace RingCentral.Tests;
 public class WebSocketTest
 {
     [Fact]
-    public async void SendAndReceive()
+    public async Task SendAndReceive()
     {
         var rc = await ReusableRestClient.GetInstance();
         var webSocketExtension = new WebSocketExtension(new WebSocketOptions { debugMode = true });
@@ -23,13 +23,19 @@ public class WebSocketTest
             to = new[] { new PagerCallerInfoRequest { extensionNumber = extInfo.extensionNumber } },
             text = "Hello world"
         });
-        await Task.Delay(20000);
-        Assert.True(count > 0);
-        webSocketExtension.enabled = false;
+        try
+        {
+            await Task.Delay(20000, TestContext.Current.CancellationToken);
+            Assert.True(count > 0);
+        }
+        finally
+        {
+            webSocketExtension.enabled = false;
+        }
     }
 
     [Fact]
-    public async void RevokeSubscription()
+    public async Task RevokeSubscription()
     {
         var rc = await ReusableRestClient.GetInstance();
         var webSocketExtension = new WebSocketExtension(new WebSocketOptions { debugMode = true });
@@ -37,8 +43,14 @@ public class WebSocketTest
         var eventFilters = new[] { "/restapi/v1.0/account/~/extension/~/message-store" };
         var subscription = await webSocketExtension.Subscribe(eventFilters, message => { });
         webSocketExtension.RawMessageReceived += (sender, s) => { };
-        await Task.Delay(5000);
-        await subscription.Revoke();
-        webSocketExtension.enabled = false;
+        try
+        {
+            await Task.Delay(5000, TestContext.Current.CancellationToken);
+        }
+        finally
+        {
+            webSocketExtension.enabled = false;
+            await subscription.Revoke();
+        }
     }
 }

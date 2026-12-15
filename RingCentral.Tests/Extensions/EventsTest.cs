@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using RingCentral.Net.Events;
 using Xunit;
 
@@ -8,7 +9,7 @@ namespace RingCentral.Tests.Extensions;
 public class EventsTest
 {
     [Fact]
-    public async void RequestSuccess()
+    public async Task RequestSuccess()
     {
         var rc = await ReusableRestClient.GetInstance();
 

@@ -237,6 +237,7 @@ https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json
 ## Run tests
 
 Set up the [test credentials](RingCentral.Tests/README.md#setup) and run the suite from the repository root.
+The suite uses VSTest for execution and coverage. The xUnit v3 runner configuration disables parallel execution.
 
 ```
 dotnet test RingCentral.Net.sln
@@ -258,19 +259,19 @@ dotnet tool install -g dotnet-reportgenerator-globaltool
 
 ### Collect code coverage data
 
-```
-dotnet test -settings RingCentral.Tests/coverlet.runsettings.xml
+```sh
+dotnet test RingCentral.Net.sln --collect:"XPlat Code Coverage" --settings RingCentral.Tests/coverlet.runsettings.xml
 ```
 
-The result is located in RingCentral.Tests/TestResults/
+Coverlet writes `coverage.cobertura.xml` under `RingCentral.Tests/TestResults/`.
 
 ### Generate report
 
-```
-~/.dotnet/tools/reportgenerator -reports:"RingCentral.Tests/TestResults/239bdb87–151b-42ac-acec-1f604f8c02c5/coverage.cobertura.xml" -targetdir:RingCentral.Tests/CoverageReport -reporttypes:Html
+```sh
+reportgenerator "-reports:RingCentral.Tests/TestResults/*/coverage.cobertura.xml" "-targetdir:RingCentral.Tests/CoverageReport" "-reporttypes:Html"
 ```
 
-Open RingCentral.Tests/CoverageReport/index.html in a browser.
+Open `RingCentral.Tests/CoverageReport/index.html` in a browser.
 
 ## Format code
 

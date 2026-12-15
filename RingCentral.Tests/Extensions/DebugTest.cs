@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using RingCentral.Net.Debug;
 using Xunit;
 
@@ -7,7 +8,7 @@ namespace RingCentral.Tests.Extensions;
 public class DebugTest
 {
     [Fact]
-    public async void EnableDebugMode()
+    public async Task EnableDebugMode()
     {
         var rc = await ReusableRestClient.GetInstance();
         var debugExtension = new DebugExtension();

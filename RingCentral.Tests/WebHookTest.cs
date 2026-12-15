@@ -1,4 +1,5 @@
 using System.Net;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class WebHookTest
 {
     [Fact]
-    public async void SetupWebHook()
+    public async Task SetupWebHook()
     {
         var rc = await ReusableRestClient.GetInstance();
         try

@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -6,7 +7,7 @@ namespace RingCentral.Tests;
 public class GlipTasksTest
 {
     [Fact]
-    public async void AllTaskOperations()
+    public async Task AllTaskOperations()
     {
         var rc = await ReusableRestClient.GetInstance();
 

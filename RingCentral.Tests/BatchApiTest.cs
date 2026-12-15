@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Xunit;
 
@@ -16,7 +17,7 @@ public class MessageStoreBatchResponse
 public class BatchApiTest
 {
     [Fact]
-    public async void MessageStoreBatchGet()
+    public async Task MessageStoreBatchGet()
     {
         var rc = await ReusableRestClient.GetInstance();
 

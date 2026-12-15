@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using RingCentral.Net.WebSocket;
 using Xunit;
 
@@ -8,7 +9,7 @@ namespace RingCentral.Tests;
 public class ReuseTokenTest
 {
     [Fact]
-    public async void ReuseTokenAfterSubscription()
+    public async Task ReuseTokenAfterSubscription()
     {
         var rc = await ReusableRestClient.GetInstance();
         var webSocketExtension = new WebSocketExtension();

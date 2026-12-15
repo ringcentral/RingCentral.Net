@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using RingCentral.Net.Retry;
 using Xunit;
 
@@ -7,7 +8,7 @@ namespace RingCentral.Tests.Extensions;
 public class RetryTest
 {
     [Fact]
-    public async void EnableAutoRetry()
+    public async Task EnableAutoRetry()
     {
         var rc = await ReusableRestClient.GetInstance();
         var retryExtension = new RetryExtension();

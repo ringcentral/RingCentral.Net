@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class TokenRefreshTest
 {
     [Fact]
-    public async void RefreshToken()
+    public async Task RefreshToken()
     {
         var rc = new RestClient(
             Environment.GetEnvironmentVariable("RINGCENTRAL_CLIENT_ID"),

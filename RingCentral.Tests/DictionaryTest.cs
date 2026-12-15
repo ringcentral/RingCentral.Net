@@ -1,4 +1,5 @@
 using System.Net;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Xunit;
 
@@ -20,14 +21,14 @@ public class DictionaryTest
     }
 
     [Fact]
-    public async void TestGet()
+    public async Task TestGet()
     {
         var rc = await ReusableRestClient.GetInstance();
         var country = rc.Restapi().Dictionary().Country("46");
         var response = await rc.Get(country.Path());
         Assert.NotNull(response);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("China", await response.Content.ReadAsStringAsync());
+        Assert.Contains("China", await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
 
         var countryResponse = await rc.Get<CountryInfoDictionaryModel>(country.Path());
         var countryResponse2 = await rc.Restapi().Dictionary().Country("46").Get();

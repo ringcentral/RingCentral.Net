@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -10,7 +11,7 @@ namespace RingCentral.Tests;
 public class BinaryTest
 {
     [Fact]
-    public async void ProfileImage()
+    public async Task ProfileImage()
     {
         var bytes = File.ReadAllBytes("rc.png");
         var rc = await ReusableRestClient.GetInstance();
@@ -49,7 +50,7 @@ public class BinaryTest
     }
 
     [Fact]
-    public async void MessageContent()
+    public async Task MessageContent()
     {
         var rc = await ReusableRestClient.GetInstance();
         var extension = rc.Restapi().Account().Extension();
@@ -86,7 +87,7 @@ public class BinaryTest
 
 
     [Fact]
-    public async void RecordingContent()
+    public async Task RecordingContent()
     {
         var rc = await ReusableRestClient.GetInstance();
         var account = rc.Restapi().Account();
@@ -116,7 +117,7 @@ public class BinaryTest
     }
 
     [Fact]
-    public async void UploadIvrAudio()
+    public async Task UploadIvrAudio()
     {
         var rc = await ReusableRestClient.GetInstance();
         await rc.Restapi().Account().IvrPrompts().Post(new CreateIVRPromptRequest

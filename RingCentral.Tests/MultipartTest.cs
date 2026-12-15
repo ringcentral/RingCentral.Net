@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class MultipartTest
 {
     [Fact]
-    public async void UpdateCompanyGreeting()
+    public async Task UpdateCompanyGreeting()
     {
         var rc = await ReusableRestClient.GetInstance();
         var account = rc.Restapi().Account();
@@ -44,7 +45,7 @@ public class MultipartTest
     }
 
     [Fact]
-    public async void UpdateUserGreeting()
+    public async Task UpdateUserGreeting()
     {
         var rc = await ReusableRestClient.GetInstance();
         var rules = await rc.Restapi().V2().Accounts().Extensions().CommHandling().Voice().StateRules().List();

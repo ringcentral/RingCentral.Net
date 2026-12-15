@@ -21,3 +21,7 @@ From the repository root, run:
 ```sh
 dotnet test RingCentral.Net.sln
 ```
+
+Use VSTest to run the suite. The xUnit v3 runner configuration disables parallel execution.
+Follow the [coverage instructions](../README.md#code-coverage)
+to collect Cobertura data and generate a report.

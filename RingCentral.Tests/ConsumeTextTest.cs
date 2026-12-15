@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace RingCentral.Tests;
@@ -7,7 +8,7 @@ namespace RingCentral.Tests;
 public class ConsumeTextTest
 {
     [Fact]
-    public async void UpdateGlipPostText()
+    public async Task UpdateGlipPostText()
     {
         var rc = await ReusableRestClient.GetInstance();
 
