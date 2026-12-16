@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using RingCentral.Paths.Restapi;
 
@@ -34,6 +35,9 @@ namespace RingCentral
         public List<SdkExtension> sdkExtensions = new List<SdkExtension>();
         public Uri server;
         public TokenInfo token;
+
+        private readonly object _tokenLock = new object();
+        private TokenInfo _renewableClientCredentialsToken;
 
         private RestClient(string clientId, string clientSecret, Uri server, string appName = "Unknown",
             string appVersion = "0.0.1")
@@ -100,11 +104,43 @@ namespace RingCentral
             return httpResponseMessage;
         }
 
+        public async Task<TokenInfo> Authorize()
+        {
+            var authorized = await ExchangeClientCredentials();
+            lock (_tokenLock)
+            {
+                _renewableClientCredentialsToken = authorized;
+                token = authorized;
+            }
+
+            return authorized;
+        }
+
+        private Task<TokenInfo> ExchangeClientCredentials()
+        {
+            if (string.IsNullOrWhiteSpace(clientId))
+                throw new ArgumentException("A client ID is required for client credentials.", nameof(clientId));
+            if (string.IsNullOrWhiteSpace(clientSecret))
+                throw new ArgumentException("A client secret is required for client credentials.", nameof(clientSecret));
+
+            return Restapi(null).Oauth().Token().Post(new GetTokenRequest { grant_type = "client_credentials" });
+        }
+
         public async Task<TokenInfo> Authorize(GetTokenRequest getTokenRequest)
         {
             getTokenRequest.client_id = clientId;
-            token = await Restapi(null).Oauth().Token().Post(getTokenRequest);
-            return token;
+            var authorized = await Restapi(null).Oauth().Token().Post(getTokenRequest);
+            StoreTokenWithoutRenewal(authorized);
+            return authorized;
+        }
+
+        private void StoreTokenWithoutRenewal(TokenInfo newToken)
+        {
+            lock (_tokenLock)
+            {
+                _renewableClientCredentialsToken = null;
+                token = newToken;
+            }
         }
 
         public Task<TokenInfo> Authorize(string authCode, string redirectUri)
@@ -130,7 +166,19 @@ namespace RingCentral
 
         public Task<TokenInfo> Refresh(string refreshToken = null)
         {
-            var tokenToRefresh = refreshToken ?? token?.refresh_token;
+            TokenInfo currentToken;
+            bool renewAppToken;
+            lock (_tokenLock)
+            {
+                currentToken = token;
+                renewAppToken = refreshToken == null && currentToken != null
+                    && ReferenceEquals(currentToken, _renewableClientCredentialsToken);
+            }
+
+            if (renewAppToken)
+                return RenewClientCredentials(currentToken);
+
+            var tokenToRefresh = refreshToken ?? currentToken?.refresh_token;
             if (tokenToRefresh == null) throw new ArgumentNullException(nameof(tokenToRefresh));
 
             var getTokenRequest = new GetTokenRequest
@@ -141,16 +189,34 @@ namespace RingCentral
             return Authorize(getTokenRequest);
         }
 
+        private async Task<TokenInfo> RenewClientCredentials(TokenInfo currentToken)
+        {
+            var renewed = await ExchangeClientCredentials();
+            lock (_tokenLock)
+            {
+                // Callers can assign the public token field directly, outside this lock.
+                if (ReferenceEquals(currentToken, _renewableClientCredentialsToken)
+                    && ReferenceEquals(Interlocked.CompareExchange(ref token, renewed, currentToken), currentToken))
+                {
+                    _renewableClientCredentialsToken = renewed;
+                    return renewed;
+                }
+
+                return token;
+            }
+        }
+
         public async Task Revoke(string tokenToRevoke = null)
         {
-            if (tokenToRevoke == null && token == null) // nothing  to revoke
+            var currentToken = token;
+            if (tokenToRevoke == null && currentToken == null) // nothing  to revoke
                 return;
-            tokenToRevoke = tokenToRevoke ?? token.access_token ?? token.refresh_token;
+            tokenToRevoke = tokenToRevoke ?? currentToken.access_token ?? currentToken.refresh_token;
             var dict = new Dictionary<string, string>();
             dict.Add("token", tokenToRevoke);
             dict.Add("client_id", clientId); // todo: because spec doesn't allow clientId
             await Post<string>(Restapi(null).Oauth().Revoke().Path(), new FormUrlEncodedContent(dict));
-            token = null;
+            StoreTokenWithoutRenewal(null);
         }
 
         // bridge methods to start the call chain, like rc.Restapi().Account()

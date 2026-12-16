@@ -32,6 +32,22 @@ This package is compatible with
 which means, it is compatible with all modern .NET platforms including .NET
 Core, .NET Framework, and Mono.
 
+## Client-credentials authorization
+
+For an app enabled for the OAuth client-credentials grant, pass its client ID
+and secret to `RestClient` and call the parameterless `Authorize()`.
+
+```cs
+var rc = new RestClient(clientId, clientSecret);
+await rc.Authorize();
+await rc.Refresh(); // Obtain a fresh app access token when needed.
+```
+
+For an app token obtained through this overload, `Refresh()` repeats the
+client-credentials grant. To renew on a schedule, start the
+[auto-refresh extension](./RingCentral.Net.AutoRefresh#client-credentials)
+after authorization and configure an interval shorter than the access token lifetime.
+
 ## Extensions
 
 Since version 5.0.0, this project has been changed to an extension-based
