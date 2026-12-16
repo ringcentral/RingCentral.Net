@@ -14,5 +14,23 @@ This extension will auto refresh your token every 30 minutes(customizable).
 \DoxyCodeLine{autoRefreshExtension.Start();}
 
 \end{DoxyCode}
-\hypertarget{dir_8c772ed19a6b40d94e7a5ac6dc3d9daf_autotoc_md525}{}\doxysubsection{\texorpdfstring{Disclaimer}{Disclaimer}}\label{dir_8c772ed19a6b40d94e7a5ac6dc3d9daf_autotoc_md525}
+\hypertarget{dir_8c772ed19a6b40d94e7a5ac6dc3d9daf_autotoc_md525}{}\doxysubsection{\texorpdfstring{Client credentials}{Client credentials}}\label{dir_8c772ed19a6b40d94e7a5ac6dc3d9daf_autotoc_md525}
+Authorize first, then install and start the extension. Its scheduled {\ttfamily Refresh()} calls repeat the client-\/credentials grant for the current app access token obtained through parameterless {\ttfamily Authorize()}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{var\ rc\ =\ \textcolor{keyword}{new}\ RestClient(clientId,\ clientSecret);}
+\DoxyCodeLine{await\ rc.Authorize();}
+\DoxyCodeLine{}
+\DoxyCodeLine{var\ autoRefresh\ =\ \textcolor{keyword}{new}\ AutoRefreshExtension(}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{new}\ AutoRefreshOptions\ \{\ interval\ =\ renewalIntervalMilliseconds\ \});}
+\DoxyCodeLine{await\ rc.InstallExtension(autoRefresh);}
+\DoxyCodeLine{autoRefresh.Start();}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{comment}{//\ Call\ autoRefresh.Stop()\ when\ scheduled\ renewal\ is\ no\ longer\ needed.}}
+
+\end{DoxyCode}
+
+
+Set the interval in milliseconds to a value shorter than the access token lifetime.\hypertarget{dir_8c772ed19a6b40d94e7a5ac6dc3d9daf_autotoc_md526}{}\doxysubsection{\texorpdfstring{Disclaimer}{Disclaimer}}\label{dir_8c772ed19a6b40d94e7a5ac6dc3d9daf_autotoc_md526}
 \href{https://medium.com/ringcentral-developers/ringcentral-token-management-477578f00954}{\texttt{Token management}} is a complicated topic. There is no one-\/fit-\/all solution. This extension is an quick-\/and-\/dirty out-\/of-\/box solution to refresh your token. It is by no means the best practice. It simply starts a background timers to refresh your token periodically. For serious production applications, you may need better token management strategy. 

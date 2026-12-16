@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['rate_20limit_20extension_0',['Rate Limit Extension',['../dir_d57187dc8960a8adc3837c67f22bab23.html#autotoc_md528',1,'']]],
+  ['rate_20limit_20extension_0',['Rate Limit Extension',['../dir_d57187dc8960a8adc3837c67f22bab23.html#autotoc_md529',1,'']]],
   ['rcvlistdelegators_1',['rcvListDelegators',['../md_RingCentral_8Net_2samples.html#autotoc_md13',1,'']]],
   ['rcwconfigcreatesession_2',['rcwConfigCreateSession',['../md_RingCentral_8Net_2samples.html#autotoc_md487',1,'']]],
   ['rcwconfigcreatewebinar_3',['rcwConfigCreateWebinar',['../md_RingCentral_8Net_2samples.html#autotoc_md483',1,'']]],
@@ -153,7 +153,7 @@ var searchData=
   ['replacedevicesjwspublic_150',['replaceDevicesJWSPublic',['../md_RingCentral_8Net_2samples.html#autotoc_md386',1,'']]],
   ['replacephonenumberv2_151',['replacePhoneNumberV2',['../md_RingCentral_8Net_2samples.html#autotoc_md390',1,'']]],
   ['replyparty_152',['replyParty',['../md_RingCentral_8Net_2samples.html#autotoc_md312',1,'']]],
-  ['retry_20extension_153',['Retry Extension',['../dir_83ed90cf2e04acc2a6ac36b75b807334.html#autotoc_md530',1,'']]],
+  ['retry_20extension_153',['Retry Extension',['../dir_83ed90cf2e04acc2a6ac36b75b807334.html#autotoc_md531',1,'']]],
   ['revoketoken_154',['revokeToken',['../md_RingCentral_8Net_2samples.html#autotoc_md358',1,'']]],
   ['ringcentral_20net_20sdk_20code_20samples_155',['RingCentral.Net SDK Code Samples',['../md_RingCentral_8Net_2samples.html',1,'']]],
   ['running_20applications_156',['24 * 7 long running applications',['../dir_2911b8baa319529cf998d62d7f517bda.html#autotoc_md2',1,'']]]
